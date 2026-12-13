@@ -1,0 +1,150 @@
+:root {
+    --wit: #ffffff;
+    --roos-licht: #f9e6e8;
+    --roos: #efc9ce;
+    --bruin: #3a2418;
+    --bruin-zacht: #7a5a4b;
+    --lettertype-kop: Georgia, "Times New Roman";
+    --lettertype-tekst: "Trebuchet MS", Verdana;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--wit);
+    color: var(--bruin);
+    font-family: var(--lettertype-tekst), sans-serif;
+    line-height: 1.7;
+}
+
+/* Hero */
+.hero {
+    background: var(--roos-licht);
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem 8vw;
+}
+
+.hero-klein {
+    color: var(--bruin-zacht);
+    margin-bottom: 1rem;
+}
+
+.hero h1 {
+    font-family: var(--lettertype-kop), serif;
+    font-size: clamp(3.2rem, 11vw, 8rem);
+    font-weight: normal;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+}
+
+.hero-tekst {
+    max-width: 34rem;
+    font-size: 1.2rem;
+}
+
+/* Blokken */
+.blok {
+    padding: 5rem 8vw;
+}
+
+.blok > * { max-width: 62rem; }
+
+.roze { background: var(--roos-licht); }
+
+.donker {
+    background: var(--bruin);
+    color: var(--wit);
+}
+
+h2 {
+    font-family: var(--lettertype-kop), serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: normal;
+    margin-bottom: 1rem;
+}
+
+h3 {
+    font-family: var(--lettertype-kop), serif;
+    font-size: 1.3rem;
+    font-weight: normal;
+    margin-bottom: 0.4rem;
+}
+
+p { margin-bottom: 1rem; max-width: 38rem; }
+
+.intro { color: var(--bruin-zacht); margin-bottom: 2.5rem; }
+
+.todo { color: var(--bruin-zacht); font-style: italic; }
+
+/* Werkveldbezoek */
+.drie {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 2rem;
+}
+
+.drie > div {
+    background: var(--wit);
+    padding: 1.5rem;
+}
+
+/* Portfolio */
+.projecten {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 2rem;
+}
+
+.beeld {
+    aspect-ratio: 4 / 3;
+    margin-bottom: 1rem;
+}
+
+.beeld-1 { background: var(--roos); }
+.beeld-2 { background: var(--roos); }
+.beeld-3 { background: var(--roos); }
+.beeld-4 { background: var(--roos); }
+
+/* Contact */
+.donker a {
+    color: var(--roos);
+    font-size: 1.2rem;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--roos);
+    outline-offset: 3px;
+}
+
+/* Footer */
+footer {
+    background: var(--bruin);
+    color: var(--roos);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.9rem;
+    border-top: 1px solid var(--bruin-zacht);
+}
+
+/* Verschijnen bij scrollen (zet door script.js aan) */
+.verborgen {
+    opacity: 0;
+    transform: translateY(1.5rem);
+}
+
+.zichtbaar {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .verborgen { opacity: 1; transform: none; }
+    .zichtbaar { transition: none; }
+}
